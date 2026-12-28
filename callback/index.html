@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla OAuth Callback Ready</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    code { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>Tesla OAuth Callback Ready</h1>
+  <p id="status">No authorization code in this URL.</p>
+  <p><code id="code"></code></p>
+  <script>
+    const code = new URLSearchParams(window.location.search).get("code");
+    if (code) {
+      document.getElementById("status").textContent = "Authorization code:";
+      document.getElementById("code").textContent = code;
+    }
+  </script>
+</body>
+</html>
